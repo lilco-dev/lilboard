@@ -304,6 +304,11 @@ LILBOARD_URL=https://lilboard.<your-subdomain>.workers.dev \
 docker compose up -d --build     # serves on :3777, data in the lilboard-data volume
 ```
 
+The same image includes the optional [Hermes webhook bridge](bridge/README.md).
+Run it as a separate, hardened service by overriding the image command with
+`node /app/bridge/lilboard-hermes.mjs`; it does not run in the lilboard server
+container by default.
+
 ## Managing keys
 
 Keys are bearer tokens stored sha256-hashed in the `actors` table of the
